@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async&Await</title>
+</head>
+<body>
+    <script>
+        
+function task1() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Task 1 mudinjiduchu");
+      resolve();
+    }, 1000);
+  });
+}
+
+function task2() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+    //   let success = false; // try true or false
+    //   if (success) {
+        console.log("Task 2 mudinjiduchu");
+        resolve();
+    //   } else {
+    //     reject("Task 2 fail aayiduchu");
+    //   }
+    }, 1000);
+  });
+}
+
+function task3() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+        console.log("Task 3 mudinjiduchu");
+        resolve();
+    },1000);
+  });
+}
+
+// Async function
+async function runTasks() {
+  try {
+    await task1();   // wait for task1
+    await task2();   // if this fails, control goes to catch
+    await task3();   // runs only if task2 success
+
+    console.log("Anaithu tasks complete aayiduchu");
+  } catch (error) {
+    console.error("Oru error nadandhuduchu:", error);
+  }
+}
+
+// call the async function
+runTasks();
+
+
+
+
+function task1() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      console.log("Task 1 mudinjiduchu");
+      resolve();
+    }, 1000);
+  });
+}
+
+function task2() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      console.log("Task 2 mudinjiduchu");
+      resolve();
+    }, 1000);
+  });
+}
+
+function task3() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      console.log("Task 3 mudinjiduchu");
+      resolve();
+    }, 1000);
+  });
+}
+
+// Async function to run tasks sequentially
+async function runTasks() {
+  await task1(); // Task 1 complete aagum varaikum wait
+  await task2(); // Task 2 complete aagum varaikum wait
+  await task3(); // Task 3 complete aagum varaikum wait
+  console.log("Anaithu tasks complete aayiduchu");
+}
+
+// Run the async function
+runTasks();
+
+
+    </script>
+</body>
+</html>
